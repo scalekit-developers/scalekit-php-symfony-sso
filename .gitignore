@@ -2,3 +2,7 @@
 /var/
 /.env
 .phpunit.result.cache
+
+# Scalekit setup skill (installed by the README's agent prompt)
+.agents/
+skills-lock.json
