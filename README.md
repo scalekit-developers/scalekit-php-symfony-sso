@@ -6,17 +6,15 @@ This sample adds enterprise Single Sign-On (SSO) to a Symfony app by calling Sca
 
 ## Run it with your agent
 
-```bash
-git clone https://github.com/scalekit-developers/scalekit-php-symfony-sso.git
-cd scalekit-php-symfony-sso
-```
-
-Start your coding agent (Claude Code, Codex, Cursor…) in that folder and paste:
+Paste this into your coding agent (Claude Code, Codex, Cursor…). It clones the repo if you haven't:
 
 ```text
-Run this example. Install Scalekit's setup skill with
+Run the Scalekit example at https://github.com/scalekit-developers/scalekit-php-symfony-sso.
+If the current folder isn't this example in a clone of that repo, run
+`git clone https://github.com/scalekit-developers/scalekit-php-symfony-sso.git` and `cd scalekit-php-symfony-sso`.
+Then install Scalekit's setup skill there with
 `npx skills add scalekit-inc/authstack --skill setup-saaskit`,
-then follow "How to run this example" in this folder's AGENTS.md.
+and follow "How to run this example" in that folder's AGENTS.md.
 ```
 
 Your agent asks you to paste your Scalekit API credentials into `.env` yourself, so they never pass through the chat.
@@ -49,6 +47,13 @@ Scalekit reads Mode B values in this order: `connection_id` first, then `organiz
 - A Scalekit workspace with **Full-Stack Auth turned off** (Modular Auth)
 
 ## Run it yourself
+
+Clone the repo:
+
+```bash
+git clone https://github.com/scalekit-developers/scalekit-php-symfony-sso.git
+cd scalekit-php-symfony-sso
+```
 
 1. In the [Scalekit dashboard](https://app.scalekit.com), open **Authentication → General** and disable **Full-Stack Auth**. That turns on Modular SSO.
 2. Copy **Environment URL**, **Client ID**, and **Client Secret** from **Developers → Settings → API Credentials**.
