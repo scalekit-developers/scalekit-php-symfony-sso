@@ -1,6 +1,29 @@
-# Scalekit Modular SSO for PHP Symfony
+# Scalekit Modular SSO for PHP Symfony: browser → Scalekit SSO
 
-This sample adds enterprise Single Sign-On (SSO) to a Symfony app by calling Scalekit OpenID Connect (OIDC) endpoints directly. There is no official PHP SDK.
+This sample adds enterprise Single Sign-On (SSO) to a Symfony app by calling Scalekit OpenID Connect (OIDC) endpoints directly. There is no official PHP SDK. Scalekit handles login, so the code never stores a password.
+
+**Apps:** this app · **Scalekit:** Modular SSO over OIDC (discovery, authorize, token, JWKS)
+
+## Run it with your agent
+
+```bash
+git clone https://github.com/scalekit-developers/scalekit-php-symfony-sso.git
+cd scalekit-php-symfony-sso
+```
+
+Start your coding agent (Claude Code, Codex, Cursor…) in that folder and paste:
+
+```text
+Run this example. Install Scalekit's setup skill with
+`npx skills add scalekit-inc/authstack --skill setup-saaskit`,
+then follow "How to run this example" in this folder's AGENTS.md.
+```
+
+Your agent asks you to paste your Scalekit API credentials into `.env` yourself, so they never pass through the chat.
+
+**Expected result:** http://localhost:8000/login?mode=handshake redirects to your environment's `/oauth/authorize`. Sign in with any `@example.com` address and complete Scalekit's SSO simulator. The app then shows the verified ID token claims at `/profile`.
+
+Your agent reads [`AGENTS.md`](AGENTS.md) for the connections, env vars, expected output, safe-first-run rules and gotchas.
 
 Scalekit provides auth and actions on behalf of users, with 600+ connectors and 35,000+ tools.
 
@@ -19,45 +42,32 @@ Scalekit reads Mode B values in this order: `connection_id` first, then `organiz
 
 [Modular SSO guide](https://docs.scalekit.com/authenticate/sso/add-modular-sso/)
 
-## What you need
+## Prerequisites
 
 - PHP 8.1 or later
 - [Composer](https://getcomposer.org/)
 - A Scalekit workspace with **Full-Stack Auth turned off** (Modular Auth)
 
-## Configure Scalekit
+## Run it yourself
 
-Do these steps in the [Scalekit dashboard](https://app.scalekit.com) before you run the app.
+1. In the [Scalekit dashboard](https://app.scalekit.com), open **Authentication → General** and disable **Full-Stack Auth**. That turns on Modular SSO.
+2. Copy **Environment URL**, **Client ID**, and **Client Secret** from **Developers → Settings → API Credentials**.
+3. Under **Authentication → Redirect URLs**, add `http://localhost:8000/callback`.
+4. Optional, for Mode B: note a test `organization_id` or `connection_id`. Your environment includes a test org with domains like `@example.com`.
+5. Copy the env file and paste the three Scalekit values. `SCALEKIT_REDIRECT_URI` is already `http://localhost:8000/callback`, and each variable has a one-line comment:
 
-1. Open **Authentication → General**.
-2. Disable **Full-Stack Auth**. That turns on Modular SSO.
-3. Copy **Environment URL**, **Client ID**, and **Client Secret** from **Developers → API credentials**.
-4. Register this callback URL: `http://localhost:8000/callback`.
-5. Note a test `organization_id` or `connection_id`. Your environment includes a test org with domains like `@example.com`.
+   ```bash
+   cp .env.example .env
+   ```
 
-## Run the app
+6. Install and run:
 
-```bash
-composer install
-cp .env.example .env
-```
+   ```bash
+   composer install
+   php -S localhost:8000 -t public
+   ```
 
-Edit `.env`:
-
-```env
-SCALEKIT_ENVIRONMENT_URL=https://your-env.scalekit.com
-SCALEKIT_CLIENT_ID=skc_...
-SCALEKIT_CLIENT_SECRET=...
-SCALEKIT_REDIRECT_URI=http://localhost:8000/callback
-```
-
-Start the server:
-
-```bash
-php -S localhost:8000 -t public
-```
-
-Open [http://localhost:8000](http://localhost:8000).
+7. Open [http://localhost:8000](http://localhost:8000).
 
 ## Try Mode A
 
